@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chúc mừng Ngày Phụ nữ Việt Nam 20-10</title>
+    <style>
+        :root {
+            --bg1: #ffecd2;
+            --bg2: #fcb69f;
+            --accent: #ff6b6b;
+            --card: #ffffff;
+            --glass: rgba(255, 255, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #222;
+        }
+
+        .petal {
+            position: fixed;
+            left: 50%;
+            top: -10vh;
+            pointer-events: none;
+            opacity: 0.9;
+            transform-origin: center;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateX(0) rotate(0) scale(0.8);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateX(-120vw) translateY(120vh) rotate(960deg) scale(1.1);
+                opacity: 0
+            }
+        }
+
+        .card {
+            width: min(920px, 94vw);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.82));
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .left h1 {
+            margin: 0;
+            font-size: clamp(26px, 4.4vw, 48px);
+            line-height: 1.02;
+            color: var(--accent);
+            text-shadow: 0 6px 18px rgba(255, 107, 107, 0.18);
+        }
+
+        .left p {
+            margin: 16px 0 0;
+            color: #444;
+            font-size: 17px
+        }
+
+        .greeting {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent), #ffa07a);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.18);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 30px rgba(255, 107, 107, 0.18)
+        }
+
+        .right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px
+        }
+
+        .bouquet {
+            width: 320px;
+            height: 320px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #fffefe, #fff7f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 18px;
+            box-shadow: inset 0 -6px 18px rgba(0, 0, 0, 0.02);
+        }
+
+        .flower {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            display: inline-grid;
+            place-items: center;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            transform-origin: center;
+            animation: floaty 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) {
+            background: linear-gradient(180deg, #ff9a9e, #f86a9e);
+            transform: translate(-36px, -32px) scale(1.12)
+        }
+
+        .flower:nth-child(2) {
+            background: linear-gradient(180deg, #ffd6a5, #ffb86b);
+            transform: translate(28px, -18px) scale(1)
+        }
+
+        .flower:nth-child(3) {
+            background: linear-gradient(180deg, #c6ffd0, #6ef5b2);
+            transform: translate(0, 18px) scale(0.95)
+        }
+
+        @keyframes floaty {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        .ribbon {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 72%;
+            height: 38px;
+            background: linear-gradient(90deg, #d65a9a, #ff7ab6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700
+        }
+
+        canvas.confetti {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity .18s ease, visibility .18s ease
+        }
+
+        .modal.show {
+            visibility: visible;
+            opacity: 1
+        }
+
+        .modal-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            min-width: 320px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18)
+        }
+
+        .modal-card h3 {
+            margin: 0 0 12px
+        }
+
+        .wish-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        @media (max-width:880px) {
+            .card {
+                grid-template-columns: 1fr;
+            }
+
+            .right {
+                order: -1
+            }
+
+            .bouquet {
+                width: 100%;
+                height: 220px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" role="main" aria-labelledby="title">
+        <div class="left">
+            <h1 id="title">Chúc mừng Ngày Phụ nữ Việt Nam — 20/10</h1>
+            <p>Gửi đến những người phụ nữ tuyệt vời luôn mạnh mẽ, hạnh phúc và rạng rỡ mỗi ngày.</p>
+
+            <div class="greeting">
+                <button class="btn" id="confettiBtn">Bắn pháo hoa</button>
+                <button class="btn" id="wishBtn">Gửi lời chúc</button>
+                <button class="btn" id="musicBtn">Phát giai điệu 🎶</button>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="bouquet" aria-hidden="true">
+                <div style="display:flex;gap:12px;z-index:2;">
+                    <div class="flower">20</div>
+                    <div class="flower">10</div>
+                    <div class="flower">❤</div>
+                </div>
+                <div class="ribbon">Chúc bạn một ngày ấm áp</div>
+            </div>
+
+            <div style="text-align:center;color:#444;font-size:14px">Chia sẻ lời chúc này hoặc tuỳ chỉnh để gửi đến
+                người bạn yêu thương.</div>
+        </div>
+    </div>
+
+    <canvas class="confetti" id="confettiCanvas"></canvas>
+
+    <div id="musicPlayer" style="display:none;">
+        <iframe id="ytPlayer" width="0" height="0" src="https://www.youtube.com/embed/OgcQ0YdzcPg?enablejsapi=1"
+            frameborder="0" allow="autoplay"></iframe>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-card">
+            <h3>Chọn lời chúc nhanh</h3>
+            <div class="wish-list" id="wishList"></div>
+            <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+                <button class="btn" id="closeModal">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <template id="petalTpl">
+        <svg class="petal" width="38" height="28" viewBox="0 0 38 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 0C25 4 38 7 35 18C32 28 18 28 13 22C8 16 7 7 19 0Z" fill="url(#g)" />
+            <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                    <stop offset="0" stop-color="#fff1f2" />
+                    <stop offset="1" stop-color="#ffd1e0" />
+                </linearGradient>
+            </defs>
+        </svg>
+    </template>
+
+    <script>
+        const petalTpl = document.getElementById('petalTpl').content.firstElementChild;
+        function makePetal(xPercent) {
+            const p = petalTpl.cloneNode(true);
+            const size = (12 + Math.random() * 28);
+            p.style.width = size + 'px';
+            p.style.height = (size * 0.72) + 'px';
+            p.style.left = (Math.random() * 120 - 10) + 'vw';
+            p.style.top = (-10 - Math.random() * 6) + 'vh';
+            p.style.animationDuration = (8 + Math.random() * 8) + 's';
+            p.style.opacity = 0.9 - Math.random() * 0.4;
+            p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 18000);
+        }
+        setInterval(() => { for (let i = 0; i < 2; i++) makePetal(); }, 350);
+
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const ctx = confettiCanvas.getContext('2d');
+        function resize() { confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight }
+        addEventListener('resize', resize); resize();
+
+        function rand(min, max) { return Math.random() * (max - min) + min }
+        class Confetto {
+            constructor() {
+                this.x = rand(0, confettiCanvas.width);
+                this.y = rand(-100, confettiCanvas.height / 2);
+                this.size = rand(6, 14);
+                this.col = ['#ff6b6b', '#ffd166', '#6ee7b7', '#8ec5ff', '#d6a4ff'][Math.floor(rand(0, 5))];
+                this.velX = rand(-1.5, 1.5);
+                this.velY = rand(1, 4);
+                this.rot = rand(0, 360); this.rotVel = rand(-8, 8);
+            }
+            update() { this.x += this.velX; this.y += this.velY; this.rot += this.rotVel; this.velY *= 1.01 }
+            draw(ctx) { ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.rot * Math.PI / 180); ctx.fillStyle = this.col; ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6); ctx.restore() }
+        }
+        let confetti = [];
+        function spawnConfetti(n) { for (let i = 0; i < n; i++) confetti.push(new Confetto()); }
+        function confettiLoop() { ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); for (let i = confetti.length - 1; i >= 0; i--) { const c = confetti[i]; c.update(); c.draw(ctx); if (c.y > confettiCanvas.height + 50) confetti.splice(i, 1); } requestAnimationFrame(confettiLoop); }
+        confettiLoop();
+
+        document.getElementById('confettiBtn').addEventListener('click', () => {
+            spawnConfetti(140);
+            for (let i = 0; i < 24; i++) makePetal();
+        });
+
+        const wishes = [
+            'Chúc bạn luôn xinh đẹp, mạnh khỏe và tràn đầy hạnh phúc!',
+            'Chúc mừng 20/10 — Cảm ơn vì những điều ngọt ngào bạn mang đến!',
+            'Chúc công việc thuận lợi, gia đình ấm êm và nhiều niềm vui!',
+            'Mãi là người truyền cảm hứng — chúc bạn mỗi ngày đều tươi sáng!',
+            'Gửi đến bạn yêu thương và lời chúc tốt đẹp nhất trong ngày 20/10!'
+        ];
+        const modal = document.getElementById('modal');
+        const wishList = document.getElementById('wishList');
+        function openModal() { wishList.innerHTML = ''; wishes.forEach(w => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = w; b.style.padding = '10px'; b.style.borderRadius = '10px'; b.addEventListener('click', () => { navigator.clipboard?.writeText(w); alert('Đã sao chép lời chúc:\n"' + w + '" — bạn có thể dán để gửi.'); modal.classList.remove('show'); }); wishList.appendChild(b) }); modal.classList.add('show') }
+        document.getElementById('wishBtn').addEventListener('click', openModal);
+        document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('show'));
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player("ytPlayer", {
+                events: {
+                    onReady: () => console.log("YouTube player ready"),
+                },
+            });
+        }
+
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.body.appendChild(tag);
+
+        const musicBtn = document.getElementById("musicBtn");
+        let playing = false;
+
+        musicBtn.addEventListener("click", () => {
+            if (!player) return;
+            if (!playing) {
+                player.playVideo();
+                musicBtn.textContent = "Tạm dừng nhạc 🎵";
+                playing = true;
+            } else {
+                player.pauseVideo();
+                musicBtn.textContent = "Phát giai điệu 🎶";
+                playing = false;
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'c') spawnConfetti(90);
+            if (e.key === 'w') openModal();
+        });
+
+        (function makeSparkles() {
+            const num = 12; for (let i = 0; i < num; i++) { const s = document.createElement('div'); s.style.position = 'fixed'; s.style.width = '6px'; s.style.height = '6px'; s.style.borderRadius = '50%'; s.style.left = (Math.random() * 90) + 'vw'; s.style.top = (Math.random() * 80 + 10) + 'vh'; s.style.background = 'rgba(255,255,255,' + (0.5 + Math.random() * 0.6) + ')'; s.style.filter = 'blur(2px)'; s.style.transform = 'scale(' + (0.5 + Math.random() * 1.2) + ')'; s.style.pointerEvents = 'none'; s.style.transition = 'transform 2s linear, opacity 2s linear'; document.body.appendChild(s); setInterval(() => { s.style.opacity = Math.random(); s.style.transform = 'scale(' + (0.6 + Math.random() * 1.4) + ')'; }, 2000 + Math.random() * 3000); }
+        })();
+    </script>
+</body>
+
+</html>
